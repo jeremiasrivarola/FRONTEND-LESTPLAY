@@ -1,0 +1,27 @@
+.pagina {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: #f5f7fb;
+}
+
+.botoes-iniciais {
+  display: flex;
+  gap: 16px;
+}
+
+.botao {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 9px;
+  background: #007fb3;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.botao:hover {
+  background: #006d9b;
+}
