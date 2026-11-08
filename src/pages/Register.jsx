@@ -10,7 +10,12 @@ const API_URL = (
 export default function Register() {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
+
   const [palavraPasse, setPalavraPasse] = useState("");
+  const [confirmarPassword, setConfirmarPassword] = useState("");
+
+  const [mostrarPassword, setMostrarPassword] = useState(false);
+  const [mostrarConfirmacao, setMostrarConfirmacao] = useState(false);
 
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
@@ -21,6 +26,12 @@ export default function Register() {
 
     setErro("");
     setSucesso("");
+
+    if (palavraPasse !== confirmarPassword) {
+      setErro("As palavras-passe não coincidem.");
+      return;
+    }
+
     setACarregar(true);
 
     try {
@@ -49,6 +60,9 @@ export default function Register() {
       setNome("");
       setEmail("");
       setPalavraPasse("");
+      setConfirmarPassword("");
+      setMostrarPassword(false);
+      setMostrarConfirmacao(false);
     } catch (error) {
       setErro(
         error instanceof TypeError
@@ -104,8 +118,24 @@ export default function Register() {
               autoComplete="email"
               placeholder="nome@exemplo.pt"
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(event) => {
+                event.currentTarget.setCustomValidity("");
+                setEmail(event.target.value);
+              }}
+              pattern={String.raw`[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+`}
+              title="Introduz um email no formato nome@exemplo.pt."
               maxLength={254}
+              onInvalid={(event) => {
+                const input = event.currentTarget;
+
+                if (input.validity.valueMissing) {
+                  input.setCustomValidity("Introduz o teu email.");
+                } else {
+                  input.setCustomValidity(
+                    "Introduz um email válido, por exemplo: nome@exemplo.pt."
+                  );
+                }
+              }}
               disabled={aCarregar}
               required
             />
@@ -118,7 +148,7 @@ export default function Register() {
           <div className="auth-input-wrap">
             <input
               id="register-password"
-              type="password"
+              type={mostrarPassword ? "text" : "password"}
               autoComplete="new-password"
               placeholder="Mínimo de 8 caracteres"
               value={palavraPasse}
@@ -127,6 +157,60 @@ export default function Register() {
               disabled={aCarregar}
               required
             />
+
+            <button
+              className="auth-password-toggle"
+              type="button"
+              onClick={() => setMostrarPassword((anterior) => !anterior)}
+              aria-label={
+                mostrarPassword
+                  ? "Ocultar palavra-passe"
+                  : "Mostrar palavra-passe"
+              }
+              aria-controls="register-password"
+              disabled={aCarregar}
+            >
+              {mostrarPassword ? "Ocultar" : "Mostrar"}
+            </button>
+          </div>
+        </div>
+
+        <div className="auth-field">
+          <label htmlFor="register-confirmar-password">
+            Confirmar palavra-passe
+          </label>
+
+          <div className="auth-input-wrap">
+            <input
+              id="register-confirmar-password"
+              type={mostrarConfirmacao ? "text" : "password"}
+              autoComplete="new-password"
+              placeholder="Repete a palavra-passe"
+              value={confirmarPassword}
+              onChange={(event) =>
+                setConfirmarPassword(event.target.value)
+              }
+              minLength={8}
+              disabled={aCarregar}
+              required
+            />
+
+            <button
+              className="auth-password-toggle"
+              type="button"
+              onClick={() =>
+                setMostrarConfirmacao((anterior) => !anterior)
+              }
+              aria-label={
+                mostrarConfirmacao
+                  ? "Ocultar confirmação da palavra-passe"
+                  : "Mostrar confirmação da palavra-passe"
+              }
+              aria-controls="register-confirmar-password"
+              disabled={aCarregar}
+            >
+              {mostrarConfirmacao ? "Ocultar" : "Mostrar"}
+            </button>
           </div>
         </div>
 

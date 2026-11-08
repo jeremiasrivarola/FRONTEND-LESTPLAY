@@ -10,6 +10,7 @@ const API_URL = (
 export default function Login() {
   const [email, setEmail] = useState("");
   const [palavraPasse, setPalavraPasse] = useState("");
+  const [mostrarPassword, setMostrarPassword] = useState(false);
 
   const [sessao, setSessao] = useState(null);
   const [erro, setErro] = useState("");
@@ -69,6 +70,7 @@ export default function Login() {
       });
 
       setPalavraPasse("");
+      setMostrarPassword(false);
     } catch (error) {
       setErro(
         error instanceof TypeError
@@ -84,6 +86,7 @@ export default function Login() {
     setSessao(null);
     setEmail("");
     setPalavraPasse("");
+    setMostrarPassword(false);
     setErro("");
   }
 
@@ -139,7 +142,24 @@ export default function Login() {
               autoComplete="username"
               placeholder="nome@exemplo.pt"
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(event) => {
+                event.currentTarget.setCustomValidity("");
+                setEmail(event.target.value);
+              }}
+              pattern={String.raw`[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+`}
+              title="Introduz um email no formato nome@exemplo.pt."
+              maxLength={254}
+              onInvalid={(event) => {
+                const input = event.currentTarget;
+
+                if (input.validity.valueMissing) {
+                  input.setCustomValidity("Introduz o teu email.");
+                } else {
+                  input.setCustomValidity(
+                    "Introduz um email válido, por exemplo: nome@exemplo.pt."
+                  );
+                }
+              }}
               disabled={aCarregar}
               required
             />
@@ -152,7 +172,7 @@ export default function Login() {
           <div className="auth-input-wrap">
             <input
               id="login-password"
-              type="password"
+              type={mostrarPassword ? "text" : "password"}
               autoComplete="current-password"
               placeholder="A tua palavra-passe"
               value={palavraPasse}
@@ -160,6 +180,21 @@ export default function Login() {
               disabled={aCarregar}
               required
             />
+
+            <button
+              className="auth-password-toggle"
+              type="button"
+              onClick={() => setMostrarPassword((anterior) => !anterior)}
+              aria-label={
+                mostrarPassword
+                  ? "Ocultar palavra-passe"
+                  : "Mostrar palavra-passe"
+              }
+              aria-controls="login-password"
+              disabled={aCarregar}
+            >
+              {mostrarPassword ? "Ocultar" : "Mostrar"}
+            </button>
           </div>
         </div>
 

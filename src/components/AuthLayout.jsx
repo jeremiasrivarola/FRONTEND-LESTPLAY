@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import logoIcon from "../assets/icone_voleibol_vetor.svg";
 import "../Auth.css";
 
 export function AuthIcon({ name, ...props }) {
@@ -71,14 +72,14 @@ export default function AuthLayout({ variant, children }) {
     <main className={`auth-page auth-page--${variant}`}>
       <aside className="auth-sidebar">
         <Link to="/" className="auth-brand" aria-label="LetsPlay — início">
-          <span className="auth-brand-icon">
-            <AuthIcon name="ball" width="28" height="28" />
-          </span>
+  <span className="auth-brand-image">
+    <img src={logoIcon} alt="" />
+  </span>
 
-          <span>
-            Lets<span className="auth-brand-highlight">Play</span>
-          </span>
-        </Link>
+  <span>
+    Lets<span className="auth-brand-highlight">Play</span>
+  </span>
+</Link>
 
         <div className="auth-presentation">
           <span className="auth-badge">
