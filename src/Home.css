@@ -58,15 +58,46 @@
   color: var(--home-cyan);
 }
 
+.site-nav-links {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 28px;
+}
+
 .site-nav-link {
   display: flex;
   align-items: center;
-  align-self: stretch;
-  border-bottom: 3px solid var(--home-cyan);
-  color: white;
+  border-bottom: 3px solid transparent;
+  color: rgb(255 255 255 / 75%);
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
+}
+
+.site-nav-link:hover,
+.site-nav-link.active {
+  color: white;
+}
+
+.site-nav-link.active {
+  border-bottom-color: var(--home-cyan);
+}
+
+.site-user-name {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 850px) {
+  .site-nav-links {
+    gap: 16px;
+  }
+
+  .site-user-name {
+    display: none;
+  }
 }
 
 .site-nav-actions {

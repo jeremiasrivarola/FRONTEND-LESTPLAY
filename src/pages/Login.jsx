@@ -1,18 +1,21 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 
 import AuthLayout, { AuthIcon } from "../components/AuthLayout.jsx";
+import useSessao, { guardarSessao } from "../hooks/useSessao.js";
 
 const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:3000"
 ).replace(/\/$/, "");
 
 export default function Login() {
+  const navigate = useNavigate();
+  const sessaoAtual = useSessao();
+
   const [email, setEmail] = useState("");
   const [palavraPasse, setPalavraPasse] = useState("");
   const [mostrarPassword, setMostrarPassword] = useState(false);
 
-  const [sessao, setSessao] = useState(null);
   const [erro, setErro] = useState("");
   const [aCarregar, setACarregar] = useState(false);
 
@@ -64,13 +67,8 @@ export default function Login() {
         throw new Error("A API não devolveu os dados do utilizador.");
       }
 
-      setSessao({
-        token: dados.token,
-        utilizador: perfil.utilizador,
-      });
-
-      setPalavraPasse("");
-      setMostrarPassword(false);
+      guardarSessao(dados.token, perfil.utilizador);
+      navigate("/", { replace: true });
     } catch (error) {
       setErro(
         error instanceof TypeError
@@ -82,41 +80,8 @@ export default function Login() {
     }
   }
 
-  function terminarSessao() {
-    setSessao(null);
-    setEmail("");
-    setPalavraPasse("");
-    setMostrarPassword(false);
-    setErro("");
-  }
-
-  if (sessao) {
-    return (
-      <AuthLayout variant="login">
-        <span className="auth-eyebrow">Sessão iniciada</span>
-
-        <h1 className="auth-title">
-          Olá, {sessao.utilizador.nome}!
-        </h1>
-
-        <p className="auth-description">
-          Bem-vindo à LetsPlay.
-        </p>
-
-        <div className="auth-profile">
-          <p>{sessao.utilizador.email}</p>
-          <p>Perfil: {sessao.utilizador.tipo_utilizador?.tipo}</p>
-        </div>
-
-        <button
-          className="auth-submit"
-          type="button"
-          onClick={terminarSessao}
-        >
-          Terminar sessão
-        </button>
-      </AuthLayout>
-    );
+  if (sessaoAtual) {
+    return <Navigate to="/" replace />;
   }
 
   return (
