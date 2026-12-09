@@ -9,6 +9,7 @@ import MeusPedidos from "./pages/MeusPedidos.jsx";
 import AreaCriador from "./pages/AreaCriador.jsx";
 import Administracao from "./pages/Administracao.jsx";
 import Notificacoes from "./pages/Notificacoes.jsx";
+import DetalhesAnuncio from "./pages/DetalhesAnuncio.jsx";
 
 function Protegida({ tipos, children }) {
   const sessao = useSessao();
@@ -60,6 +61,7 @@ export default function App() {
           </Protegida>
         }
       />
+      <Route path="/jogos/:id" element={<DetalhesAnuncio />} />
     </Routes>
   );
 }

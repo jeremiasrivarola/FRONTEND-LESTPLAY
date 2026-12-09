@@ -1,0 +1,314 @@
+/* ===== Estrutura geral da página ===== */
+.detalhe-container {
+  width: min(1320px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 28px 0 60px;
+}
+
+/* Link "Voltar aos jogos" */
+.detalhe-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: var(--home-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Duas colunas: conteúdo principal à esquerda e lateral à direita (360px) */
+.detalhe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Espaço entre os cartões de cada coluna */
+.detalhe-principal,
+.detalhe-lateral {
+  display: grid;
+  gap: 24px;
+}
+
+/* Cartão branco com cantos redondos */
+.detalhe-card {
+  padding: 32px;
+  border: 1px solid var(--home-border);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 8px 25px rgb(8 6 83 / 4%);
+}
+
+.detalhe-card h1 {
+  margin: 8px 0;
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.detalhe-card h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+/* ===== Cabeçalho do anúncio (ícone, etiquetas e título) ===== */
+.detalhe-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.detalhe-icone {
+  flex-shrink: 0;
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+}
+
+/* Etiquetas "Futebol" e "Aberto" lado a lado */
+.detalhe-etiquetas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detalhe-subtitulo {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 17px;
+}
+
+/* ===== Quadrados de informação (data, hora, local, participantes) ===== */
+.detalhe-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.detalhe-info > div {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #f1fafc;
+}
+
+/* Legenda pequena em maiúsculas (DATA, HORA...) */
+.detalhe-info span {
+  color: var(--home-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.detalhe-info strong {
+  font-size: 15px;
+}
+
+.detalhe-info a {
+  color: var(--home-blue);
+}
+
+/* Linha separadora antes de "Sobre o jogo" */
+.detalhe-linha {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--home-border);
+}
+
+.detalhe-texto {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* ===== Cartão da localização ===== */
+.detalhe-cabecalho-local {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.detalhe-cabecalho-local .detalhe-subtitulo {
+  font-size: 14px;
+}
+
+.detalhe-cabecalho-local a {
+  text-decoration: none;
+}
+
+.detalhe-mapa {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+/* Sem altura definida, o mapa fica invisível */
+.detalhe-mapa .leaflet-container {
+  height: 280px;
+}
+
+/* ===== Coluna lateral: vagas e botões ===== */
+.detalhe-vagas p {
+  margin: 0;
+  color: var(--home-muted);
+}
+
+/* Número grande das vagas */
+.detalhe-vagas strong {
+  margin-right: 6px;
+  color: var(--home-navy);
+  font-size: 44px;
+}
+
+/* Barra de ocupação (a cor muda consoante o navegador) */
+.detalhe-progresso {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 18px 0 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: #c9f0f6;
+}
+
+.detalhe-progresso::-webkit-progress-bar {
+  border-radius: 20px;
+  background: #c9f0f6;
+}
+
+.detalhe-progresso::-webkit-progress-value {
+  border-radius: 20px;
+  background: var(--home-cyan);
+}
+
+.detalhe-progresso::-moz-progress-bar {
+  border-radius: 20px;
+  background: var(--home-cyan);
+}
+
+.detalhe-confirmados {
+  margin: 0 0 22px;
+  color: var(--home-muted);
+  font-size: 13px;
+}
+
+/* Botões de largura total */
+.detalhe-botao {
+  display: flex;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* "Denunciar anúncio": texto simples, sem caixa */
+.detalhe-denunciar {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--home-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ===== Cartão do criador ===== */
+.detalhe-criador {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.detalhe-criador span:not(.detalhe-avatar) {
+  display: block;
+  color: var(--home-muted);
+  font-size: 12px;
+}
+
+.detalhe-criador strong {
+  display: block;
+  margin: 3px 0;
+  font-size: 18px;
+}
+
+.detalhe-criador p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 13px;
+}
+
+/* Quadrado com as iniciais (ex.: RM) */
+.detalhe-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #9fe3f1;
+  color: var(--home-navy);
+  font-weight: 800;
+}
+
+/* ===== Aviso "Joga em segurança" ===== */
+.detalhe-seguranca {
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: #c9f0f6;
+  color: var(--home-navy);
+}
+
+.detalhe-seguranca p {
+  margin: 8px 0 0;
+  color: #4d6c78;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ===== Ecrãs pequenos ===== */
+
+/* Tablet: a coluna lateral passa para baixo do conteúdo principal */
+@media (max-width: 950px) {
+  .detalhe-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Telemóvel: margens menores e tudo numa só coluna */
+@media (max-width: 600px) {
+  .detalhe-container {
+    width: calc(100% - 32px);
+  }
+
+  .detalhe-card {
+    padding: 22px;
+  }
+
+  .detalhe-card h1 {
+    font-size: 30px;
+  }
+
+  .detalhe-cabecalho {
+    flex-direction: column;
+  }
+
+  .detalhe-info {
+    grid-template-columns: 1fr;
+  }
+
+  .detalhe-cabecalho-local {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
